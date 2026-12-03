@@ -12,7 +12,7 @@ jobs:
 
     steps:
       - name: Checkout repository and submodules
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           submodules: recursive
 
@@ -22,15 +22,14 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install required Android SDK and NDK
+      - name: Install Android SDK packages
         run: |
-          sdkmanager "platforms;android-36" \
-                     "build-tools;36.0.0" \
-                     "ndk;27.2.12479018" \
-                     "cmake;3.22.1"
+          yes | sdkmanager --licenses
+          sdkmanager \
+            "platforms;android-36" \
+            "build-tools;36.0.0" \
+            "ndk;27.2.12479018" \
+            "cmake;3.22.1"
 
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
